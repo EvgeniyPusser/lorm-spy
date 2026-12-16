@@ -14,3 +14,5 @@ bottom = data[['Low', 'prev_close']].min(axis=1)
 print(bottom.tail(3))
 data['true_range'] = top - bottom
 print(data['true_range'].tail(3))
+data['gap'] = data['true_range'] - data['range']
+print(data[['range', 'true_range', 'gap']].tail(3))
