@@ -1,4 +1,6 @@
 import pandas as pd
+import matplotlib.pyplot as plt
+
 data = pd.read_csv('data/spy.csv', index_col='Date', parse_dates=True)
 data['return'] = data['Close'].pct_change()
 # print( .(data['return'].tail(3))
@@ -25,3 +27,14 @@ data['is_event'] = data.index.isin(events['Date'])
 # print( .(data.groupby('is_event')['true_range'].mean())
 data['true_range_pct'] = data['true_range'] / data['prev_close'] * 100
 print(data.groupby('is_event')['true_range_pct'].mean())
+plt.plot(data['Close'])
+plt.show()
+plt.subplot(2, 1, 1)
+plt.plot(data['Close'])
+plt.title('SPY close price, $')
+plt.subplot(2, 1, 2)
+plt.plot(data['vol_20'])
+plt.title('20-day volatility')
+plt.tight_layout()
+plt.show()
+
